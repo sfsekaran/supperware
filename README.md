@@ -8,7 +8,7 @@ A recipe keeper for people who actually cook. Save recipes from any URL or paste
 |---|---|
 | API | Rails 8.1, PostgreSQL, Sidekiq + Redis |
 | Auth | Devise + devise-jwt (Bearer token) |
-| Frontend | React 18, Vite, TanStack Query, Zustand, Tailwind CSS v4 |
+| Frontend | React 19, Vite, TanStack Query, Zustand, Tailwind CSS v4 |
 | Extension | Chrome MV3 |
 | Parsing | schema.org JSON-LD (primary), HTML heuristics (fallback), Ollama LLM (text paste) |
 
@@ -25,7 +25,7 @@ supperware/
 
 ## Setup
 
-**Prerequisites:** Ruby (via RVM), Node 18+, Docker, [Ollama](https://ollama.com)
+**Prerequisites:** Ruby (via RVM), Node 20.19+ (or 22.12+, required by Vite 8), Docker, [Ollama](https://ollama.com)
 
 ```bash
 # 1. Clone and enter the repo
