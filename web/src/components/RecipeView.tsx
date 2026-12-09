@@ -126,6 +126,8 @@ export function RecipeView({ recipe, progressKey, extraChips, footer }: RecipeVi
             steps={recipe.steps}
             checkedSteps={checkedSteps}
             onToggle={toggleStep}
+            scale={scale}
+            ingredients={recipe.ingredients}
           />
         </div>
       </div>

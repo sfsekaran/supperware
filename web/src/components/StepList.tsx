@@ -1,12 +1,20 @@
-import { type Step } from '../lib/recipeUtils';
+import { useMemo } from 'react';
+import { type Step, type Ingredient } from '../lib/recipeUtils';
+import { scaleStepText } from '../lib/stepScaling';
 
 interface Props {
   steps: Step[];
   checkedSteps: Set<number>;
   onToggle: (id: number) => void;
+  scale?: number;
+  ingredients?: Ingredient[];
 }
 
-export function StepList({ steps, checkedSteps, onToggle }: Props) {
+export function StepList({ steps, checkedSteps, onToggle, scale = 1, ingredients = [] }: Props) {
+  const scaled = useMemo(
+    () => steps.map((step) => scaleStepText(step.instruction, scale, ingredients)),
+    [steps, scale, ingredients],
+  );
   const groups: { name: string | null; items: Step[] }[] = [];
   for (const step of steps) {
     const last = groups[groups.length - 1];
@@ -48,7 +56,11 @@ export function StepList({ steps, checkedSteps, onToggle }: Props) {
                     {checked ? '✓' : globalIdx}
                   </span>
                   <p className="text-sm leading-relaxed pt-0.5" style={{ color: 'var(--color-charcoal)', textDecoration: checked ? 'line-through' : 'none', margin: 0 }}>
-                    {step.instruction}
+                    {scaled[globalIdx - 1]?.map((seg, si) =>
+                      seg.scaled
+                        ? <span key={si} style={{ color: 'var(--color-terra)', fontWeight: 600 }}>{seg.text}</span>
+                        : <span key={si}>{seg.text}</span>,
+                    )}
                   </p>
                 </button>
               );

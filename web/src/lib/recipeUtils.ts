@@ -21,7 +21,7 @@ export interface Step {
   duration_minutes?: number | null;
 }
 
-const UNIT_PLURALS: Record<string, string> = {
+export const UNIT_PLURALS: Record<string, string> = {
   teaspoon: 'teaspoons', tablespoon: 'tablespoons', cup: 'cups',
   pint: 'pints', quart: 'quarts', gallon: 'gallons', liter: 'liters',
   gram: 'grams', kilogram: 'kilograms', ounce: 'ounces', pound: 'pounds',
